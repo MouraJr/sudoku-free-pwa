@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sudoku Free</title>
+  <meta name="description" content="Offline Sudoku with 5 difficulty levels. Installable PWA.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sudoku">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Sudoku</h1>
+    <div class="stats">
+      <span id="timer" class="stat">00:00</span>
+      <span id="mistakes" class="stat">Mistakes: 0</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-install" type="button" class="icon-btn" hidden title="Install app">⤓</button>
+      <button id="btn-pause" type="button" class="icon-btn" title="Pause">⏸</button>
+      <button id="btn-new" type="button" class="text-btn">New</button>
+    </div>
+  </header>
+
+  <nav id="difficulty" class="difficulty" aria-label="Difficulty"></nav>
+
+  <main class="board-wrap">
+    <div id="board" class="board" aria-label="Sudoku board"></div>
+  </main>
+
+  <section class="pad">
+    <div class="numbers" role="group" aria-label="Number pad">
+      <button type="button" class="num-btn" data-num="1">1</button>
+      <button type="button" class="num-btn" data-num="2">2</button>
+      <button type="button" class="num-btn" data-num="3">3</button>
+      <button type="button" class="num-btn" data-num="4">4</button>
+      <button type="button" class="num-btn" data-num="5">5</button>
+      <button type="button" class="num-btn" data-num="6">6</button>
+      <button type="button" class="num-btn" data-num="7">7</button>
+      <button type="button" class="num-btn" data-num="8">8</button>
+      <button type="button" class="num-btn" data-num="9">9</button>
+    </div>
+    <div class="tools" role="group" aria-label="Tools">
+      <button id="btn-undo" type="button" class="tool-btn"><span class="tool-icon">↩</span><span class="tool-label">Undo</span></button>
+      <button id="btn-erase" type="button" class="tool-btn"><span class="tool-icon">⌫</span><span class="tool-label">Erase</span></button>
+      <button id="btn-notes" type="button" class="tool-btn"><span class="tool-icon">✎</span><span class="tool-label">Notes</span></button>
+      <button id="btn-hint" type="button" class="tool-btn"><span class="tool-icon">💡</span><span class="tool-label">Hint</span></button>
+    </div>
+  </section>
+
+  <div id="overlay-pause" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2>Paused</h2>
+      <p>The board is hidden while paused.</p>
+      <button id="btn-resume" type="button" class="primary-btn">Resume</button>
+    </div>
+  </div>
+
+  <div id="overlay-win" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="win-title">Puzzle solved!</h2>
+      <div class="win-stats">
+        <div class="win-stat"><span class="win-label">Time</span><span id="win-time">00:00</span></div>
+        <div class="win-stat"><span class="win-label">Best</span><span id="win-best">00:00</span></div>
+        <div class="win-stat"><span class="win-label">Mistakes</span><span id="win-mistakes">0</span></div>
+        <div class="win-stat"><span class="win-label">Hints</span><span id="win-hints">0</span></div>
+      </div>
+      <button id="btn-play-again" type="button" class="primary-btn">Play again</button>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2>New game</h2>
+      <p id="confirm-text">Start a new game? Your current progress will be lost.</p>
+      <div class="modal-row">
+        <button id="btn-confirm-no" type="button" class="secondary-btn">Cancel</button>
+        <button id="btn-confirm-yes" type="button" class="primary-btn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sudoku.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
